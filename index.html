@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0b">
+  <title>261582099 — Sıradaki</title>
+  <meta name="description" content="Sabit video havuzundan, anlık kullanıcı sinyallerine göre milisaniyelik sıradaki video seçimi.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Sıradaki ana sayfa">
+      <span class="brand-mark" aria-hidden="true"><span></span></span>
+      <span>SIRADAKİ <small>× CEYDA YILMAZ · 261582099</small></span>
+    </a>
+    <div class="system-pill"><span></span> System One prototipi</div>
+    <button class="ghost-button" id="aboutButton" type="button">Nasıl çalışır?</button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="eyebrow">CEYDA YILMAZ · 261582099 · YOUTUBE İÇİN İNCE KARAR KATMANI</div>
+      <h1>Akış seni değil,<br><em>niyetin akışı</em> seçsin.</h1>
+      <p class="hero-copy">Sıradaki içerik üreten bir yapay zekâ değil. O anki niyetini ve süreni okuyup yalnızca önündeki sabit adaylardan en doğru videoyu seçen bir refleks.</p>
+      <div class="hero-stats" aria-label="Ürün özellikleri">
+        <div><strong>Anlık</strong><span>yerel karar</span></div>
+        <div><strong>6</strong><span>sabit aday</span></div>
+        <div><strong>0</strong><span>üretilen metin</span></div>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="Canlı karar demosu">
+      <aside class="control-panel">
+        <div class="panel-heading">
+          <span class="step-label">SİNYALLER</span>
+          <button class="reset-button" id="resetButton" type="button">Sıfırla</button>
+        </div>
+
+        <fieldset>
+          <legend>Şu an ne istiyorsun?</legend>
+          <div class="intent-grid" id="intentControls">
+            <button class="intent active" type="button" data-intent="learn"><span>◫</span>Öğrenmek</button>
+            <button class="intent" type="button" data-intent="break"><span>◉</span>Kısa mola</button>
+            <button class="intent" type="button" data-intent="discover"><span>✦</span>Keşfetmek</button>
+          </div>
+        </fieldset>
+
+        <label class="range-field" for="timeRange">
+          <span><b>Ayırdığın süre</b><output id="timeOutput">18 dk</output></span>
+          <input id="timeRange" type="range" min="5" max="45" value="18" step="1">
+          <span class="range-scale"><span>5 dk</span><span>45 dk</span></span>
+        </label>
+
+        <div class="signal-card">
+          <div class="signal-title"><b>Tercihler ve çıkış sinyali</b><span id="signalCount">2 / 4</span></div>
+          <label><input id="savedSignal" type="checkbox" checked><span>Kaydedilen videolara yakın ol</span></label>
+          <label><input id="freshSignal" type="checkbox" checked><span>Son izlenen konuyu tekrarlama</span></label>
+          <label><input id="focusSignal" type="checkbox"><span>Odak modu: kısa videoyu ele</span></label>
+          <label><input id="exitSignal" type="checkbox"><span>Çıkış niyeti (otomatik / manuel)</span></label>
+        </div>
+
+        <div class="presets">
+          <span>Hızlı senaryo</span>
+          <button type="button" data-preset="coffee">Kahve molası</button>
+          <button type="button" data-preset="focus">Derin odak</button>
+          <button type="button" data-preset="curious">Merak gecesi</button>
+        </div>
+      </aside>
+
+      <section class="decision-panel" aria-live="polite">
+        <div class="panel-heading">
+          <span class="step-label">REFLEKS</span>
+          <span class="latency" id="latency">0.3 ms</span>
+        </div>
+
+        <article class="winner-card" id="winnerCard">
+          <div class="winner-visual" id="winnerVisual">
+            <span class="winner-category" id="winnerCategory">BİLİM</span>
+            <span class="play-icon" aria-hidden="true"></span>
+            <span class="duration" id="winnerDuration">16:20</span>
+          </div>
+          <div class="winner-body">
+            <div class="confidence-row"><span>GÖRELİ SEÇİM OLASILIĞI</span><b id="confidence">%92</b></div>
+            <h2 id="winnerTitle">Beynin karar verirken kullandığı kısa yollar</h2>
+            <p id="winnerMeta">Açık Bilim · 16 dk · Kaydedilenler</p>
+            <div class="reason-chips" id="reasonChips"></div>
+            <button class="primary-button" id="chooseButton" type="button">Sıraya al ve oynat</button>
+          </div>
+        </article>
+
+        <section class="player-section" id="playerSection" hidden aria-label="Şimdi oynatılıyor">
+          <div class="player-header">
+            <div>
+              <span class="step-label">ŞİMDİ OYNATILIYOR</span>
+              <h3 id="playerTitle">Video başlığı</h3>
+            </div>
+            <button class="player-close" id="closePlayer" type="button" aria-label="Oynatıcıyı kapat">×</button>
+          </div>
+          <div class="player-layout">
+            <div class="video-frame">
+              <iframe id="youtubePlayer" title="YouTube video oynatıcı" src="about:blank" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+            <aside class="queue-panel">
+              <div class="queue-heading"><b>Oynatma kuyruğu</b><span id="queueCount">0 video</span></div>
+              <div id="queueList"></div>
+              <a class="youtube-link" id="youtubeLink" href="#" target="_blank" rel="noopener noreferrer">YouTube'da aç</a>
+            </aside>
+          </div>
+        </section>
+
+        <div class="decision-note" id="decisionNote">
+          <span class="pulse-dot"></span>
+          <p><b>Karar açıklaması:</b> Öğrenme niyeti ve 18 dakikalık süreyle en yüksek eşleşme. Kaydedilmiş olması güven puanını artırdı.</p>
+        </div>
+
+        <div class="pool-header">
+          <div><span class="step-label">ADAY HAVUZU</span><small>Havuz dışına çıkamaz</small></div>
+          <button class="sort-button" id="sortButton" type="button">Puana göre sırala</button>
+        </div>
+        <div class="candidate-list" id="candidateList"></div>
+      </section>
+    </section>
+
+    <section class="impact" id="impact">
+      <div class="eyebrow">V1 → V2</div>
+      <h2>Bir öneri sistemi değil.<br>Bir <em>niyet koruma sistemi.</em></h2>
+      <div class="impact-grid">
+        <article><span>01</span><h3>Sürtünmeyi azaltır</h3><p>Onlarca küçük resim arasında seçim yapmak yerine tek, açıklanabilir karar sunar.</p></article>
+        <article><span>02</span><h3>Bağlamı korur</h3><p>Kullanıcının o anki amacı ile platformun sonsuz akışı arasına sınır koyar.</p></article>
+        <article><span>03</span><h3>Kontrolü geri verir</h3><p>Karar sinyalleri görünürdür; kullanıcı her sinyali açıp kapatarak sonucu anında değiştirir.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="aboutDialog">
+    <button class="dialog-close" id="closeDialog" type="button" aria-label="Kapat">×</button>
+    <span class="step-label">KARAR MOTORU</span>
+    <h2>Üretmez, puanlar ve seçer.</h2>
+    <p>Her aday; niyet uyumu, süre uyumu, yenilik, kayıt sinyali ve odak davranışına göre sabit ağırlıklarla puanlanır. Puanlar softmax ile toplamı %100 olan göreli seçim olasılıklarına dönüştürülür. Bunlar kalibre edilmiş model tahminleri değildir. En yüksek puanlı aday seçilir. Eşitlikte daha kısa video kazanır.</p>
+    <code>skor → softmax → sabit aday seçimi</code>
+  </dialog>
+
+  <div class="toast" id="toast" role="status">Video sıraya eklendi.</div>
+  <script src="app.js"></script>
+</body>
+</html>
